@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Rent Due This Week" icon-name="standard:payment">
+        <div class="slds-p-around_medium">
+            <template if:true={payments.data}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={payments.data}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            <template if:true={error}>
+                Unable to load rent payments.
+            </template>
+        </div>
+    </lightning-card>
+</template>
